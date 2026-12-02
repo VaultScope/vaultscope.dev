@@ -1,13 +1,14 @@
 {
   "name": "vaultscope.dev",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "engines": {
-    "node": ">=20.9"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "deploy": "wrangler deploy",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },
@@ -22,6 +23,7 @@
     "@types/node": "^22.13.4",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.170.0"
   }
 }
