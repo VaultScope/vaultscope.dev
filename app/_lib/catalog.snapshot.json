@@ -1,0 +1,489 @@
+{
+  "apps": [
+    {
+      "id": "9d4d869c-1960-4eb2-9959-9d8611d2b12b",
+      "slug": "bun",
+      "name": "Bun",
+      "category": "Developer Runtimes",
+      "description": "JavaScript and TypeScript runtime with a built-in bundler and package manager.",
+      "licence": "MIT",
+      "source": "https://github.com/oven-sh/bun",
+      "tier": "starter",
+      "port": 3000,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": [
+        "MAIN_FILE"
+      ]
+    },
+    {
+      "id": "142fd612-3f98-4adc-be54-cfd04b664693",
+      "slug": "caddy",
+      "name": "Caddy",
+      "category": "Web & Networking",
+      "description": "Web server and reverse proxy.",
+      "licence": "Apache-2.0",
+      "source": "https://github.com/caddyserver/caddy",
+      "tier": "starter",
+      "port": 80,
+      "ramMb": 256,
+      "diskGb": 5,
+      "settings": []
+    },
+    {
+      "id": "07bba192-3ee0-4021-9ece-66298629e794",
+      "slug": "dart",
+      "name": "Dart",
+      "category": "Developer Runtimes",
+      "description": "Runs Dart backends, such as Shelf APIs.",
+      "licence": "BSD-3-Clause",
+      "source": "https://github.com/dart-lang/sdk",
+      "tier": "starter",
+      "port": 8080,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": []
+    },
+    {
+      "id": "ec0b5011-e45d-44a2-9cb8-3e78c6acad42",
+      "slug": "deno",
+      "name": "Deno",
+      "category": "Developer Runtimes",
+      "description": "JavaScript and TypeScript runtime that is locked down by default.",
+      "licence": "MIT",
+      "source": "https://github.com/denoland/deno",
+      "tier": "starter",
+      "port": 8000,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": [
+        "JS_FILE"
+      ]
+    },
+    {
+      "id": "6e86c307-cd9d-47b7-a462-484f5d1af232",
+      "slug": "docker-container",
+      "name": "Docker container",
+      "category": "Developer Tools",
+      "description": "An empty rootless container for your own code, based on Alpine, Debian or Node.js.",
+      "licence": "MIT",
+      "source": "https://github.com/parkervcp/yolks",
+      "tier": "starter",
+      "port": 8080,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": []
+    },
+    {
+      "id": "7d17afe8-4a43-4678-9285-255737761e33",
+      "slug": "elixir",
+      "name": "Elixir",
+      "category": "Developer Runtimes",
+      "description": "Runs Elixir and Erlang apps, including Phoenix.",
+      "licence": "Apache-2.0",
+      "source": "https://github.com/elixir-lang/elixir",
+      "tier": "starter",
+      "port": 4000,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": []
+    },
+    {
+      "id": "bdf64655-4c24-470f-954e-abc898ed7537",
+      "slug": "filebrowser",
+      "name": "FileBrowser",
+      "category": "Files & Media",
+      "description": "Upload, preview and share files in the browser.",
+      "licence": "Apache-2.0",
+      "source": "https://github.com/filebrowser/filebrowser",
+      "tier": "starter",
+      "port": 8080,
+      "ramMb": 256,
+      "diskGb": 10,
+      "settings": []
+    },
+    {
+      "id": "da186054-0156-4434-8a20-8531a90ece7c",
+      "slug": "forgejo",
+      "name": "Forgejo",
+      "category": "Developer Tools",
+      "description": "Git hosting with pull requests, packages and CI, governed by its community.",
+      "licence": "GPL-3.0-or-later",
+      "source": "https://codeberg.org/forgejo/forgejo",
+      "tier": "starter",
+      "port": 3000,
+      "ramMb": 1024,
+      "diskGb": 15,
+      "settings": [
+        "FORGEJO__server__ROOT_URL"
+      ]
+    },
+    {
+      "id": "db024e57-d834-4705-ac33-0f997db8f458",
+      "slug": "gitea",
+      "name": "Gitea",
+      "category": "Developer Tools",
+      "description": "Lightweight Git hosting with pull requests, issues and webhooks.",
+      "licence": "MIT",
+      "source": "https://github.com/go-gitea/gitea",
+      "tier": "starter",
+      "port": 3000,
+      "ramMb": 1024,
+      "diskGb": 15,
+      "settings": []
+    },
+    {
+      "id": "1c247530-e303-4afe-b7b7-cac6e39ddd81",
+      "slug": "go",
+      "name": "Go",
+      "category": "Developer Runtimes",
+      "description": "Builds and runs your Go modules.",
+      "licence": "BSD-3-Clause",
+      "source": "https://github.com/golang/go",
+      "tier": "starter",
+      "port": 8080,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": [
+        "EXECUTABLE",
+        "GO_PACKAGE"
+      ]
+    },
+    {
+      "id": "c7e03373-eaad-474e-bc28-b67814fbce34",
+      "slug": "java",
+      "name": "Java",
+      "category": "Developer Runtimes",
+      "description": "OpenJDK 8 to 21 for Spring Boot, Ktor or any JAR.",
+      "licence": "GPL-2.0-with-classpath-exception",
+      "source": "https://github.com/openjdk/jdk",
+      "tier": "starter",
+      "port": 8080,
+      "ramMb": 1024,
+      "diskGb": 10,
+      "settings": [
+        "JARFILE"
+      ]
+    },
+    {
+      "id": "ef1ea911-ae75-4b61-91aa-25cbe350be3a",
+      "slug": "luvit",
+      "name": "Luvit",
+      "category": "Developer Runtimes",
+      "description": "LuaJIT runtime with Node-style asynchronous I/O.",
+      "licence": "Apache-2.0",
+      "source": "https://github.com/luvit/luvit",
+      "tier": "starter",
+      "port": 8080,
+      "ramMb": 256,
+      "diskGb": 5,
+      "settings": [
+        "LUA_FILE"
+      ]
+    },
+    {
+      "id": "a8052eb4-44ce-4cc2-97b2-56901bcd6f72",
+      "slug": "mariadb",
+      "name": "MariaDB",
+      "category": "Databases & Search",
+      "description": "Relational database, compatible with MySQL.",
+      "licence": "GPL-2.0-only",
+      "source": "https://github.com/MariaDB/server",
+      "tier": "standard",
+      "port": 3306,
+      "ramMb": 1024,
+      "diskGb": 20,
+      "settings": [
+        "MARIADB_DATABASE",
+        "MARIADB_USER",
+        "MARIADB_PASSWORD"
+      ]
+    },
+    {
+      "id": "83a6157e-bd1a-40f1-8190-37699530e834",
+      "slug": "nodejs",
+      "name": "Node.js",
+      "category": "Developer Runtimes",
+      "description": "Runs your Node.js app with npm or yarn.",
+      "licence": "MIT",
+      "source": "https://github.com/nodejs/node",
+      "tier": "starter",
+      "port": 3000,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": [
+        "MAIN_FILE"
+      ]
+    },
+    {
+      "id": "d926ffd1-2fe5-4081-9b5a-ac07a5c0c822",
+      "slug": "nodvard-deck",
+      "name": "Nodvard Deck",
+      "category": "Productivity & Content",
+      "description": "Based on Nodvard Deck, developed by Nico Benks. VaultScope alone operates it and provides support. Runs rootless under /home/container. Licence: PolyForm Noncommercial 1.0.0, hosted with permission from Nodvard.",
+      "licence": "PolyForm-Noncommercial-1.0.0",
+      "source": "https://github.com/Nodvard/deck",
+      "tier": "starter",
+      "port": 8000,
+      "ramMb": 1024,
+      "diskGb": 10,
+      "settings": [
+        "NODVARD_DECK_TIMEZONE",
+        "NODVARD_DECK_TRUSTED_PROXIES",
+        "NODVARD_DECK_COOKIE_SECURE"
+      ]
+    },
+    {
+      "id": "703a1b00-4f38-48e2-8472-f2b33d519266",
+      "slug": "ntfy",
+      "name": "ntfy",
+      "category": "Monitoring & Analytics",
+      "description": "Sends push notifications to your phone or desktop from a simple HTTP request.",
+      "licence": "Apache-2.0",
+      "source": "https://github.com/binwiederhier/ntfy",
+      "tier": "starter",
+      "port": 80,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": []
+    },
+    {
+      "id": "de03e893-3138-4612-a2a1-53977ac64897",
+      "slug": "pocketbase",
+      "name": "PocketBase",
+      "category": "Developer Tools",
+      "description": "A backend in one file: SQLite database, sign-in, realtime updates and an admin page.",
+      "licence": "MIT",
+      "source": "https://github.com/pocketbase/pocketbase",
+      "tier": "starter",
+      "port": 8090,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": []
+    },
+    {
+      "id": "2596d5ad-1ccf-472d-9343-19bb59389574",
+      "slug": "postgres",
+      "name": "PostgreSQL",
+      "category": "Databases & Search",
+      "description": "Relational database with JSONB support.",
+      "licence": "PostgreSQL",
+      "source": "https://github.com/postgres/postgres",
+      "tier": "standard",
+      "port": 5432,
+      "ramMb": 1024,
+      "diskGb": 20,
+      "settings": [
+        "POSTGRES_USER",
+        "POSTGRES_PASSWORD",
+        "POSTGRES_DB"
+      ]
+    },
+    {
+      "id": "72be3222-5ce7-4599-a50f-12d85b6cd65c",
+      "slug": "python",
+      "name": "Python",
+      "category": "Developer Runtimes",
+      "description": "Runs Python apps and installs your requirements when it starts.",
+      "licence": "PSF-2.0",
+      "source": "https://github.com/python/cpython",
+      "tier": "starter",
+      "port": 8000,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": [
+        "PY_FILE",
+        "REQUIREMENTS_FILE"
+      ]
+    },
+    {
+      "id": "cd622bf0-328c-4be7-bc35-4287f19d2660",
+      "slug": "redis",
+      "name": "Redis",
+      "category": "Databases & Search",
+      "description": "In-memory store for caches and queues.",
+      "licence": "BSD-3-Clause",
+      "source": "https://github.com/redis/redis",
+      "tier": "starter",
+      "port": 6379,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": [
+        "SERVER_PASSWORD"
+      ]
+    },
+    {
+      "id": "05f5c9b5-dfd4-4af0-b8b1-73d15c0efbff",
+      "slug": "rust",
+      "name": "Rust",
+      "category": "Developer Runtimes",
+      "description": "Builds and runs your Cargo project.",
+      "licence": "MIT",
+      "source": "https://github.com/rust-lang/rust",
+      "tier": "starter",
+      "port": 8080,
+      "ramMb": 1024,
+      "diskGb": 10,
+      "settings": []
+    },
+    {
+      "id": "0ac67517-8364-4926-99ed-aeac86521ac6",
+      "slug": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "category": "Monitoring & Analytics",
+      "description": "Checks your sites and services and shows the result on a status page.",
+      "licence": "MIT",
+      "source": "https://github.com/louislam/uptime-kuma",
+      "tier": "starter",
+      "port": 3001,
+      "ramMb": 512,
+      "diskGb": 5,
+      "settings": []
+    }
+  ],
+  "plans": [
+    {
+      "id": "5c1cf2b8-f1c0-4ac8-a97f-dacba2d04c6c",
+      "key": "starter",
+      "name": "Starter",
+      "price": 2.49,
+      "cpu": 1,
+      "ramGb": 1,
+      "diskGb": 15
+    },
+    {
+      "id": "f3d3340f-3820-4f4f-9ccc-c2d37bdb8e9f",
+      "key": "standard",
+      "name": "Standard",
+      "price": 5.99,
+      "cpu": 2,
+      "ramGb": 4,
+      "diskGb": 40
+    },
+    {
+      "id": "389d5c5b-9945-4792-9a4f-ec29a90e4928",
+      "key": "pro",
+      "name": "Pro",
+      "price": 9.99,
+      "cpu": 4,
+      "ramGb": 8,
+      "diskGb": 100
+    }
+  ],
+  "gamePlans": [
+    {
+      "id": "2567e125-f842-4777-9244-b5cea084de4c",
+      "price": 3,
+      "cpu": 1,
+      "ramGb": 2,
+      "diskGb": 15
+    },
+    {
+      "id": "186cbc36-0503-4fa4-86b1-bc9f90769da7",
+      "price": 6,
+      "cpu": 2,
+      "ramGb": 4,
+      "diskGb": 25
+    },
+    {
+      "id": "1cca74af-6ddf-43a0-8b1c-84cb27154b21",
+      "price": 9,
+      "cpu": 2,
+      "ramGb": 6,
+      "diskGb": 30
+    },
+    {
+      "id": "bf878c93-615d-43a6-9730-ac5843572da2",
+      "price": 12,
+      "cpu": 3,
+      "ramGb": 8,
+      "diskGb": 40
+    },
+    {
+      "id": "619640e5-bffd-4885-a0a4-8e2a5d90ea49",
+      "price": 15,
+      "cpu": 3,
+      "ramGb": 10,
+      "diskGb": 50
+    },
+    {
+      "id": "ff1cc579-108b-4d1b-a13e-fa61110631c3",
+      "price": 18,
+      "cpu": 4,
+      "ramGb": 12,
+      "diskGb": 60
+    },
+    {
+      "id": "ad5925b7-d331-47f7-b40f-4b032b284310",
+      "price": 24,
+      "cpu": 4,
+      "ramGb": 16,
+      "diskGb": 80
+    }
+  ],
+  "games": [
+    {
+      "key": "minecraft",
+      "name": "Minecraft",
+      "minGb": 2,
+      "variants": [
+        {
+          "name": "Fabric",
+          "minGb": 2
+        },
+        {
+          "name": "Paper",
+          "minGb": 2
+        },
+        {
+          "name": "Purpur",
+          "minGb": 2
+        },
+        {
+          "name": "Vanilla",
+          "minGb": 2
+        },
+        {
+          "name": "Forge",
+          "minGb": 4
+        },
+        {
+          "name": "Modrinth",
+          "minGb": 4
+        },
+        {
+          "name": "NeoForge",
+          "minGb": 4
+        },
+        {
+          "name": "FTB",
+          "minGb": 6
+        }
+      ]
+    },
+    {
+      "key": "fivem",
+      "name": "FiveM",
+      "minGb": 4,
+      "variants": []
+    },
+    {
+      "key": "palworld",
+      "name": "Palworld",
+      "minGb": 8,
+      "variants": []
+    },
+    {
+      "key": "rust",
+      "name": "Rust",
+      "minGb": 10,
+      "variants": []
+    },
+    {
+      "key": "satisfactory",
+      "name": "Satisfactory",
+      "minGb": 10,
+      "variants": []
+    }
+  ]
+}

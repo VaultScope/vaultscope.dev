@@ -1,6 +1,8 @@
 # vaultscope.dev — OCD landing page
 
-A frontend-only, single-page Next.js website for `vaultscope.dev`. It uses Motion for scroll-linked animation and Lenis for smooth scrolling. There is no application backend, API, database, authentication, or server runtime.
+The website of VaultScope One-Click Deploy at `vaultscope.dev`: a single, statically exported Next.js page about hosted apps and game servers. It has no backend, database, sign-in or server runtime.
+
+The address in the hero is drawn with WebGL2. The same cells form a wall of code for apps and a block landscape for games. Motion runs the interface animations and Lenis the smooth scrolling.
 
 ## Local development
 
@@ -12,6 +14,16 @@ npm run dev
 ```
 
 Open <http://localhost:3000>.
+
+## Apps, games and prices
+
+`next build` reads the public VaultScope catalog (`https://api.vaultscope.de/api/storefront`) and bakes apps, plans and prices into the page. **They only change on the site when it is built again**, so start a new build after changing prices or apps.
+
+If the API can't be reached, the build uses `app/_lib/catalog.snapshot.json` and prints a warning. Refresh that file now and then:
+
+```bash
+npm run catalog:update
+```
 
 ## GitHub repository
 
@@ -40,20 +52,15 @@ Open the existing Worker `vaultscope-dev` → **Settings → Builds** and use:
 
 Do not use `npx wrangler deploy` without the committed `wrangler.jsonc`, and do not set the build command to an OpenNext command. That would trigger the server adapter and recreate the previous `pages-manifest.json` error.
 
-### Update the repository
+### Deploy an update
 
-After copying the project files over the current repository, regenerate the npm lockfile and push:
+Every push to `main` is built and deployed by Cloudflare. Check the build locally first:
 
 ```bash
-npm install
+npm run typecheck
 npm run build
-
-git add .
-git commit -m "Deploy static site with Cloudflare Workers assets"
 git push origin main
 ```
-
-The local build should create the `out/` directory. Cloudflare then repeats the build and deploys it automatically on every push to `main`.
 
 ### Domain
 
@@ -63,10 +70,13 @@ The domain can remain registered at Cloudflare. No nameserver changes are requir
 
 ## Project files
 
-- `app/page.tsx` — landing page and scroll-driven crane scene
-- `app/globals.css` — styling and responsive layout
-- `app/providers.tsx` — Motion/Lenis integration
-- `app/layout.tsx` — SEO metadata and root layout
-- `next.config.ts` — static export configuration
-- `wrangler.jsonc` — Cloudflare static asset deployment config
-- `.nvmrc` — Node.js version for Cloudflare builds
+- `app/page.tsx`: the order of the sections
+- `app/_components/`: one file per section (`hero`, `anatomy`, `app-wall`, `game-servers`, `plans`, `control`, `your-files`, `closing`), plus `nav`, `footer` and shared hooks
+- `app/_components/world/`: the WebGL2 block world, with no 3D library
+- `app/_lib/`: catalog reader and snapshot, links, examples used in the hero
+- `app/globals.css`: all styles
+- `app/layout.tsx`: metadata and fonts; `robots.ts`, `sitemap.ts`, `opengraph-image.png` and `not-found.tsx` sit next to it
+- `public/_headers`: security headers and Content Security Policy
+- `next.config.ts`: static export
+- `wrangler.jsonc`: Cloudflare static assets, including the 404 page
+- `.nvmrc`: Node.js version for Cloudflare builds

@@ -3,7 +3,9 @@
   "name": "vaultscope-dev",
   "compatibility_date": "2026-12-02",
   "assets": {
-    "directory": "./out"
+    "directory": "./out",
+    // Serve out/404.html for unknown paths. Without this Cloudflare answers with an empty page.
+    "not_found_handling": "404-page"
   },
   "observability": {
     "enabled": true

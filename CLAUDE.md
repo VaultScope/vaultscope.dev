@@ -7,13 +7,14 @@
 - Frontend-only, single-page Next.js 16 static export (`output: "export"`, `trailingSlash: true`) deployed as a static-assets Cloudflare Worker (`wrangler.jsonc` → `./out`, name `vaultscope-dev`). No API, auth, database or server routes.
 - This directory is the git repository (`origin` → `VaultScope/vaultscope.dev`, branch `main`). Application files live at the repo root.
 - Node is pinned to `22.23.4` (`.nvmrc`); `package.json` requires `>=22`.
-- Source: `app/page.tsx` (sections: `Navigation`, `Hero`, `PortSequence`, project statement, `Ecosystem`, `AboutVaultScope`), `app/providers.tsx` (MotionConfig + ReactLenis, Lenis driven by Motion's `frame` loop), `app/layout.tsx` (metadata, Inter + JetBrains Mono via `next/font/google`), `app/globals.css`.
-- `app/_components/port-sequence.tsx` is the scroll-driven crane sequence. It plays pre-rendered, path-traced frames through `port/frame-player.tsx` (canvas, object-fit cover, coarse-to-fine loading): `public/port/d/NNNN.webp` (2560x1440) for landscape screens and `public/port/m/NNNN.webp` (900x1600) for portrait ones, `FRAME_COUNT` = 360 each.
-- The frames come from `tools/port-render/build.py`, a Blender 5.3 (Cycles, HIP GPU) script that models the yard (black flat-top tower crane; unbranded black European 4x2 tractor with a 20 ft skeletal container chassis, which must stay free of any manufacturer logos or badges; 20 ft "OCD" = One-Click Deploy container in VaultScope purple `#3A00A8` with white lettering, already slung from the hook at frame 0) and renders the sequence with a camera that follows the load (`SHOT` keys in `build.py`: close on the slung container, wide and side-on to the jib during the slew, close again for the landing, wide as the truck drives off; gaussian-smoothed, always level, aimed with lens shift so verticals stay vertical). The portrait set uses the same camera path and is a centred window of the same image plane each frame (narrower sensor + lens shift), not a second camera. Its `state_at` is a port of `port/timeline.ts` (same constants and curves): if you change `timeline.ts`, change `build.py` too and re-render, or the HUD and the picture drift apart. Lettering textures come from `tools/port-render/maketex.cjs` (Playwright canvas); the door markings are fitted between the four locking bars, and the counter-jib banner is drawn from the official lockup `tex/vaultscope-lockup-light.png`. Render commands are at the top of `build.py`; the defaults (`--bg 1.25`, exposure −0.45, Khronos PBR Neutral) render the backdrop as `#f2f2f0`, which `.port-sticky` matches.
-- `port/scene.tsx` / `port/textures.ts` (the former live Three.js scene) are no longer imported.
-- `app/_components/hero-preview.tsx` is the animated container-search mock in the hero (labelled concept / illustrative data).
+- Source: `app/page.tsx` is a Server Component that reads the catalog and renders the sections in `app/_components/` (`hero`, `anatomy`, `app-wall`, `game-servers`, `plans`, `control`, `your-files`, `closing`, plus `nav`, `footer`). `app/providers.tsx` holds MotionConfig and ReactLenis. Fonts: Anybody (variable width, display), Geist (text), Geist Mono (real code only), all through `next/font/google`.
+- **Catalog**: `app/_lib/catalog.ts` fetches apps, plans, games and prices at build time through `catalog-source.ts`, never in the browser (`connect-src 'self'`). If the API fails, the build falls back to `catalog.snapshot.json` (`npm run catalog:update` refreshes it). Prices on the live site change only with a new build.
+- **Block world** (`app/_components/world/`): a WebGL2 renderer without dependencies. `block-world.ts` builds and draws instanced cells, `shaders.ts` blends the two looks with `uWorld` (0 = code wall for apps, 1 = block landscape for games), `pixel-font.ts` holds the letters, `catalog-code.ts` the JSON on the wall, `use-block-world.ts` starts it lazily and falls back to `address-text.tsx` (plain HTML) without WebGL. It pauses off screen, lowers its resolution on slow devices and stands still with reduced motion. The address breaks into three lines when its slot is narrower than 620 px. Both the hero and the closing section use it.
+- **Tones**: `tone.tsx` sets `data-tone` (`night`, `violet`, `torch`) on `<html>` while scrolling; `globals.css` fades registered `@property` colours. Sections have no lines between them, on purpose. `data-kind="app|game"` switches the accent between lilac and amber.
+- **Copy**: claims must match VAMOS. Addresses start as `name-<random>.vaultscope.dev` and can be changed in the dashboard. Example names in `picks.ts` must not be reserved subdomains (`status`, `api`, `docs` and others are). Don't promise automatic backups, app versions, deploying to a customer's own server, or that the Compose export starts elsewhere.
 - `public/_headers` sets the security headers and CSP for Cloudflare (`script-src 'self' 'unsafe-inline'`, `connect-src 'self'`). Keep new external resources compatible with this CSP.
-- `app/page.tsx` is a `"use client"` component; the footer year is computed at render time.
+- `wrangler.jsonc` sets `not_found_handling: "404-page"`, so unknown paths return `out/404.html` with status 404.
+- Pushing to `main` deploys to production through Cloudflare Workers Builds.
 
 ## Commands
 
@@ -21,6 +22,7 @@
 npm run dev        # next dev (http://localhost:3000)
 npm run build      # next build -> ./out
 npm run typecheck  # tsc --noEmit
+npm run catalog:update  # refresh the offline copy of the catalog
 npm run deploy     # wrangler deploy (uploads ./out only)
 ```
 
