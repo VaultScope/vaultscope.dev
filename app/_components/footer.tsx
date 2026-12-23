@@ -3,7 +3,7 @@ import { Mark } from "./logo";
 
 const COLUMNS = [
   { title: "Product", items: [["Apps", "#apps"], ["Game servers", links.gameServers], ["Prices", "#prices"], ["Status", links.status]] },
-  { title: "Developers", items: [["OCD docs", links.docs], ["API", links.docsApi], ["MCP server", links.docsMcp], ["GitHub", links.github]] },
+  { title: "Developers", items: [["OCD docs", links.docs], ["Knowledgebase", links.knowledgebase], ["API", links.docsApi], ["MCP server", links.docsMcp], ["GitHub", links.github]] },
   { title: "VaultScope", items: [["vaultscope.de", links.site], ["About us", links.about], ["Contact", links.contact], ["Discord", links.discord]] },
   { title: "Legal", items: [["Imprint", links.imprint], ["Privacy", links.privacy], ["Terms", links.terms]] }
 ];
